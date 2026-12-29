@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="si"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#21182f"><title>Suvindu | Study Command Center</title>
+<html lang="si"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#21182f"><title>Suvindu | Study Dashboard</title>
 <style>
 :root{--bg:#21182f;--bg2:#30213f;--panel:rgba(38,57,88,.78);--panel2:rgba(51,73,108,.65);--line:#ffffff18;--txt:#f2f6ff;--muted:#a9b8d1;--blue:#c4a0f2;--cyan:#e0b5e9;--mint:#8ce0bd;--violet:#c1aaff;--gold:#f2d18b;--shadow:0 16px 45px #170e2055}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 12% 0%,#654477 0,transparent 34%),radial-gradient(ellipse at 100% 25%,#62406f 0,transparent 32%),linear-gradient(145deg,#21182f,#30213f 58%,#3b294c);color:var(--txt);font-family:Inter,system-ui,-apple-system,"Noto Sans Sinhala",sans-serif;min-height:100vh}button,input,select{font:inherit}button{cursor:pointer}.app{max-width:1280px;margin:auto;padding:22px 22px 50px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px}.brand{display:flex;gap:11px;align-items:center}.logo{height:44px;width:44px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(135deg,#d8b8f5,#b995e8);color:#291d38;font-weight:900;font-size:20px;box-shadow:0 8px 22px #c5a0ef40}.brand small{display:block;color:var(--muted);letter-spacing:2px;font-size:10px}.brand b{font-size:16px}.tag{border:1px solid var(--line);background:#ffffff0c;padding:8px 12px;border-radius:30px;color:#ddcde8;font-size:11px}
@@ -35,9 +35,74 @@ button:active,.btn:active,.nav button:active,.presets button:active{transform:sc
 .input:focus{outline:none;border-color:#d1b0f699;box-shadow:0 0 0 3px #c5a0ef20}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 
-</style></head><body><main class="app">
-<header class="top"><div class="brand"><div class="logo">SD</div><div><small>PERSONAL PRODUCTIVITY SYSTEM</small><b>STUDY COMMAND CENTER</b></div></div><span class="tag">A/L 2027 · COMMERCE</span></header>
-<section class="hero"><div><div class="eyebrow">YOUR GOALS. YOUR SYSTEM. YOUR PROGRESS.</div><h1>Suvindu<br><span>Dewshan.</span></h1><p>Study smarter. Track every hour. Build consistency.</p></div><div class="heroRight"><div class="photo"><div class="avatar" id="avatar">SD</div><label for="photo">＋ Add your photo</label><input type="file" id="photo" accept="image/*"></div><div class="count"><strong id="countdown">—</strong><span>DAYS TO A/L</span><small>27 AUGUST 2027</small></div></div></section>
+
+/* Desktop edition: spacious, precise, responsive layout */
+@media (min-width: 1100px){
+  .app{max-width:1540px;padding:30px 42px 64px}
+  .top{margin-bottom:24px}
+  .brand b{font-size:18px;letter-spacing:.4px}
+  .hero{padding:38px 44px;min-height:230px;grid-template-columns:1.25fr .75fr}
+  .hero h1{font-size:64px}
+  .hero p{font-size:15px}
+  .nav{position:sticky;top:0;z-index:20;padding:14px 16px 12px;margin:16px -16px 24px;background:#21182fe8;backdrop-filter:blur(18px);border:1px solid #ffffff12;border-radius:17px}
+  .nav button{padding:12px 20px;font-size:13px}
+  .sectionhead{margin:30px 2px 15px}
+  .sectionhead h2{font-size:23px}
+  .sectionhead p{font-size:13px}
+  .stats{gap:17px}
+  .card{padding:22px}
+  .card label{font-size:12px}
+  .card strong{font-size:32px}
+  .card small,.muted{font-size:12px}
+  .grid{gap:17px}
+  .subgrid{grid-template-columns:1.15fr .85fr;gap:18px}
+  .panel{padding:24px;border-radius:22px}
+  .panel h3{font-size:16px}
+  .lessonlist{grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+  .lessonhead{padding:17px}
+  .lessonname{font-size:13px}
+  .input,.btn{font-size:13px;padding:11px 14px}
+  .daytable{font-size:13px}
+  .footer{padding:28px}
+}
+@media (min-width: 1500px){
+  .app{max-width:1680px}
+  .hero{min-height:260px;padding:44px 52px}
+  .stats .card{min-height:142px}
+  #overview .subgrid{grid-template-columns:1.2fr .8fr}
+  #timer .subgrid{grid-template-columns:minmax(0,1.55fr) minmax(300px,.65fr);align-items:stretch}
+  #timer .focus-fullscreen{min-height:430px;display:flex;align-items:center;justify-content:center}
+  #timer .pomodoro{width:min(100%,900px);grid-template-columns:minmax(300px,.9fr) minmax(300px,1.1fr);gap:54px;align-items:center}
+  #timer .clock{width:clamp(260px,22vw,340px);height:clamp(260px,22vw,340px)}
+  #timer .clockinner strong{font-size:clamp(58px,5vw,78px)}
+  #timer .focus-meta{max-width:520px}
+  #lessons .lessonlist{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (min-width: 1100px) and (max-width: 1250px){.app{padding-left:24px;padding-right:24px}.nav{overflow-x:auto}}
+
+
+/* Astra-inspired Study Admin Dashboard refresh — preserves original app logic */
+:root{--bg:#f4f6fb;--bg2:#eef2f8;--panel:#fff;--panel2:#f8faff;--line:#e5eaf2;--txt:#202b3c;--muted:#718096;--blue:#2563eb;--cyan:#60a5fa;--mint:#16a875;--violet:#6d5ce8;--gold:#d69a27;--shadow:0 5px 22px rgba(31,48,76,.055)}
+*{scrollbar-color:#cbd5e1 transparent}body{background:var(--bg);color:var(--txt);font-family:Inter,system-ui,-apple-system,"Noto Sans Sinhala",sans-serif}.app{max-width:none;margin:0 0 0 248px;padding:26px clamp(16px,3vw,42px) 50px;min-height:100vh}.top{min-height:54px;margin-bottom:22px}.brand{gap:12px}.logo{width:40px;height:40px;border-radius:12px;background:linear-gradient(145deg,#3478ef,#2456c7);color:#fff;box-shadow:0 5px 14px #2563eb30}.brand small{color:#8793a6;letter-spacing:1.5px}.brand b{font-size:15px;color:#1e293b;letter-spacing:.1px}.tag{background:#eef4ff;border:1px solid #dce8ff;color:#2457b8;border-radius:8px;font-weight:700;padding:8px 12px}
+.nav{position:fixed;z-index:20;left:0;top:0;bottom:0;width:226px;margin:0;padding:24px 14px;display:flex;flex-direction:column;gap:7px;overflow-y:auto;background:#172338;border-right:1px solid #0f1b2d;box-shadow:5px 0 25px #1d2d4510}.nav:before{content:"SD  /  STUDY HQ";display:block;color:#fff;font-weight:850;letter-spacing:1.4px;font-size:13px;padding:8px 12px 28px}.nav button{width:100%;text-align:left;border:1px solid transparent;background:transparent;color:#aab8cc;padding:12px 14px;border-radius:9px;font-size:12px;transition:background .2s,color .2s,transform .2s}.nav button:before{display:inline-block;width:22px;color:#8294b0;font-size:14px}.nav button[data-tab="overview"]:before{content:"▦"}.nav button[data-tab="timer"]:before{content:"◷"}.nav button[data-tab="lessons"]:before{content:"▤"}.nav button[data-tab="daily"]:before{content:"＋"}.nav button[data-tab="history"]:before{content:"▥"}.nav button[data-tab="settings"]:before{content:"⚙"}.nav button:hover{background:#ffffff0d;color:#fff}.nav button.active{background:#263d60;color:#fff;border-color:#35527c;font-weight:750;box-shadow:inset 3px 0 #68a0ff}.view{animation:astraIn .28s ease both}@keyframes astraIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+.hero{grid-template-columns:1.35fr .65fr;gap:20px;padding:26px 28px;border:1px solid #e4eaf4;border-radius:16px;background:linear-gradient(110deg,#fff 0%,#f5f8ff 100%);box-shadow:var(--shadow);color:var(--txt)}.hero:after{background:#3979e90a;width:380px;height:380px;right:-120px;top:-180px}.eyebrow{color:#4777c5;letter-spacing:1.5px}.hero h1{font-size:clamp(30px,4vw,43px);color:#1c2b42;letter-spacing:-1.6px}.hero h1 span{color:#326cce}.hero p{color:#728098}.heroRight{gap:20px}.avatar{border-radius:16px;background:#eaf1ff;border:1px solid #dce7fa;color:#326cce}.photo label{color:#64748b}.count strong{color:#2563eb;font-size:36px}.count span{color:#6b7c96}.count small{color:#8996a8}.card,.panel{background:#fff;border:1px solid #e7ecf4;border-radius:14px;box-shadow:var(--shadow);backdrop-filter:none}.card{padding:18px}.card label{color:#7b8799}.card strong{color:#1f2d42;font-size:26px}.card small{color:#8995a6}.bar{background:#edf1f7;height:7px}.bar i{background:linear-gradient(90deg,#3478ed,#69a7ff)}.sectionhead h2{color:#202d41;font-size:19px}.sectionhead p,.muted{color:#8290a3}.panel{padding:19px}.panel h3{color:#26354b}.btn{border:1px solid #dce4ef;background:#fff;color:#42536b;border-radius:8px;padding:9px 13px;transition:.18s}.btn:hover{background:#f3f7fd;border-color:#b9c9df}.btn.primary{background:#2868d7;color:#fff;border:1px solid #2868d7;box-shadow:0 3px 8px #2563eb20}.btn.primary:hover{background:#1f57b8}.btn.mint{border-color:#b8e5d3;color:#13865f;background:#f0fbf6}.btn.danger{color:#d34b54}.input{background:#fff;border:1px solid #dce4ef;color:#24344b;border-radius:8px}.input::placeholder{color:#9aa6b6}.input option{background:#fff;color:#24344b}.week{height:150px}.daybar{background:linear-gradient(180deg,#75a8fa,#3475df)}.daycol small{color:#8290a3}.daycol b{color:#43536b}.lesson{border:1px solid #e4eaf3;background:#fff;border-radius:12px}.lessonhead{color:#24344b}.num{background:#edf4ff;color:#2868d7;border-radius:10px}.state{color:#718096;border-color:#e2e8f0}.state.done{color:#12835c;border-color:#b6e5d2;background:#f1fbf6}.taskline{border-top:1px solid #edf0f5}.taskline label{color:#45546a}.taskline input{accent-color:#2563eb}.fileline label{border:1px solid #d7e5ff;background:#f2f7ff;color:#2868d7}.logitem{border:1px solid #edf0f5;background:#fafbfd;color:#34445b}.logitem small{color:#8390a2}.daytable td,.daytable th{border-bottom:1px solid #edf0f5}.daytable th{color:#718096}.empty{color:#8995a6}.footer{color:#9aa5b4}.pomodoro .clock{background:conic-gradient(#3478ed 0deg,#3478ed var(--deg),#e8edf5 var(--deg),#e8edf5 360deg)}.clock:before{background:#fff}.clockinner strong{color:#1f2d42}.clockinner span{color:#8290a3}.presets button{border:1px solid #e1e7f0;background:#f8faff;color:#60718a}.presets button.selected{background:#edf4ff;border-color:#8bb5fa;color:#245fc4}.focus-screen-btn{background:#fff;color:#34506f;border-color:#dce4ef}.focus-fullscreen:fullscreen{background:radial-gradient(ellipse at 50% 0%,#e6efff 0,transparent 48%),#f4f6fb}.focus-fullscreen:fullscreen .panel{background:#fff}.focus-fullscreen:fullscreen .focus-screen-btn{background:#fff;color:#34506f}.footer{margin-top:32px}
+@media(max-width:850px){.app{margin-left:210px;padding:20px 16px 38px}.nav{width:194px}.hero{grid-template-columns:1fr}.heroRight{justify-content:flex-start}}
+@media(max-width:620px){.app{margin:0;padding:14px 12px 92px}.top{margin-bottom:14px}.nav{top:auto;bottom:0;left:0;right:0;width:100%;height:68px;padding:6px 5px;display:flex;flex-direction:row;gap:4px;overflow-x:auto;overflow-y:hidden;border-right:0;border-top:1px solid #26364f;box-shadow:0 -5px 20px #17233820}.nav:before{display:none}.nav button{flex:0 0 auto;width:auto;min-width:66px;padding:8px 7px;text-align:center;font-size:10px;display:flex;flex-direction:column;align-items:center;gap:3px}.nav button:before{width:auto;font-size:15px}.nav button.active{box-shadow:inset 0 3px #68a0ff}.hero{padding:19px;border-radius:13px;gap:14px}.heroRight{gap:15px}.count strong{font-size:30px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.card{padding:13px}.panel{padding:15px}.sectionhead{margin-top:21px}.lessonlist{grid-template-columns:1fr}.pomodoro{grid-template-columns:1fr}.tag{display:inline-block}}
+@media(min-width:621px) and (max-width:850px){.nav{width:194px}.app{margin-left:194px}}
+
+
+/* Mandatory Google sign-in gate */
+.auth-gate[hidden]{display:none!important}
+.auth-gate{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;padding:22px;background:radial-gradient(ellipse at 15% 0%,#654477 0,transparent 42%),linear-gradient(145deg,#21182f,#30213f 58%,#3b294c)}
+.auth-card{width:min(100%,420px);padding:30px;border:1px solid #ffffff25;border-radius:24px;background:#30213feF;box-shadow:0 24px 70px #09051099;text-align:center}
+.auth-logo{width:58px;height:58px;border-radius:18px;display:grid;place-items:center;margin:0 auto 18px;background:linear-gradient(135deg,#d8b8f5,#b995e8);color:#291d38;font-size:23px;font-weight:900}
+.auth-card h1{font-size:25px;margin:0 0 9px}.auth-card p{color:#c8bad5;font-size:13px;line-height:1.65;margin:0 0 22px}
+.google-login{width:100%;padding:13px 16px;border:0;border-radius:13px;background:#f7f4fa;color:#28212f;font-weight:750;font-size:14px;display:flex;align-items:center;justify-content:center;gap:11px}
+.google-login:disabled{opacity:.65}.auth-error{color:#ffb8c0;font-size:11px;min-height:18px;margin-top:13px}.auth-foot{color:#a99ab7;font-size:10px;margin-top:18px}
+#signOutBtn{font-size:10px}
+</style></head><body><div class="auth-gate" id="authGate"><div class="auth-card"><div class="auth-logo">SD</div><div class="eyebrow">ASTRA · A/L 2027</div><h1>Welcome to your study space</h1><p>Sign in with your Google account to securely access your study progress across browsers and devices.</p><button class="google-login" id="googleLogin"><span style="font-size:19px;color:#4285f4">G</span> Continue with Google</button><div class="auth-error" id="authError"></div><div class="auth-foot">Your personal study dashboard · Secure cloud sync</div></div></div><main class="app">
+<header class="top"><div class="brand"><div class="logo">SD</div><div><small>PERSONAL STUDY WORKSPACE</small><b>STUDY DASHBOARD</b></div></div><div class="row"><span class="tag">A/L 2027 · COMMERCE</span><button class="btn" id="signOutBtn" hidden>Sign out</button></div></header>
+<section class="hero"><div><div class="eyebrow">YOUR STUDY SPACE · A/L 2027</div><h1>Suvindu<br><span>Dewshan.</span></h1><p>Your progress, lessons and focus sessions — all in one place.</p></div><div class="heroRight"><div class="photo"><div class="avatar" id="avatar">SD</div><label for="photo">＋ Add your photo</label><input type="file" id="photo" accept="image/*"></div><div class="count"><strong id="countdown">—</strong><span>DAYS TO A/L</span><small>27 AUGUST 2027</small></div></div></section>
 <nav class="nav" id="nav"><button class="active" data-tab="overview">Overview</button><button data-tab="timer">Pomodoro</button><button data-tab="lessons">Lessons</button><button data-tab="daily">Daily Log</button><button data-tab="history">History & Reports</button><button data-tab="settings">Backup</button></nav>
 <section class="view active" id="overview">
 <div class="sectionhead"><div><h2>Good to see you, Suvindu.</h2><p id="todayLabel">Your study dashboard for today.</p></div><span class="tag">LIVE TRACKING</span></div>
@@ -75,15 +140,52 @@ button:active,.btn:active,.nav button:active,.presets button:active{transform:sc
 <div class="sectionhead"><div><h2>All study sessions</h2><p>Newest first</p></div><input class="input" type="month" id="historyMonth"></div><div class="panel" style="overflow:auto"><table class="daytable"><thead><tr><th>Date</th><th>Subject / Topic</th><th>Type</th><th>Duration</th><th></th></tr></thead><tbody id="historyRows"></tbody></table></div>
 </section>
 <section class="view" id="settings">
-<div class="sectionhead"><div><h2>Backup & Settings</h2><p>Your data is stored on this device and browser.</p></div></div><div class="panel"><h3>Progress backup</h3><p class="muted">Backup එකෙන් study sessions, lesson progress, daily target සහ settings save වෙනවා. Uploaded PDF files වෙනම backup කරගන්න.</p><div class="row"><button class="btn primary" id="backup">↓ Download backup</button><button class="btn" id="restore">↑ Restore backup</button><input type="file" id="restoreFile" accept=".json" hidden></div><hr style="border:0;border-top:1px solid var(--line);margin:20px 0"><h3>Reset</h3><p class="muted">Reset කිරීමෙන් local study records ඉවත් වෙනවා. මෙය ආපසු හැරවිය නොහැක.</p><button class="btn danger" id="resetAll">Reset all progress</button></div></section>
-<div class="footer">Suvindu Dewshan · A/L 2027 · Personal Study Command Center<br>Data stays in this browser. Export backups regularly. Keep copies of uploaded PDFs separately.</div>
+<div class="sectionhead"><div><h2>Backup & Settings</h2><p>Your data is stored on this device and browser.</p></div></div><div class="panel"><h3>Progress backup</h3><p class="muted">Study sessions, lesson progress and daily target sync to your Google account. JSON backup is also available. Uploaded PDF files remain stored in this browser and are not cloud-synced yet.</p><div class="row"><button class="btn primary" id="backup">↓ Download backup</button><button class="btn" id="restore">↑ Restore backup</button><input type="file" id="restoreFile" accept=".json" hidden></div><hr style="border:0;border-top:1px solid var(--line);margin:20px 0"><h3>Reset</h3><p class="muted">Reset කිරීමෙන් local study records ඉවත් වෙනවා. මෙය ආපසු හැරවිය නොහැක.</p><button class="btn danger" id="resetAll">Reset all progress</button></div></section>
+<div class="footer">Suvindu Dewshan · A/L 2027 · Personal Study Command Center<br>Study records sync securely to your Google account. Keep periodic backups of important records and separate copies of uploaded PDFs.</div>
 </main>
-<script>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+import { getFirestore, doc, getDoc, setDoc, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+const firebaseConfig = {
+  apiKey: "AIzaSyDfpLbXa6AL4MadRNhjCuEegcKhD85InJI",
+  authDomain: "astra-al-sdudy.firebaseapp.com",
+  projectId: "astra-al-sdudy",
+  storageBucket: "astra-al-sdudy.firebasestorage.app",
+  messagingSenderId: "306269791021",
+  appId: "1:306269791021:web:822d1565589b366f8369a4",
+  measurementId: "G-KYL5MY6LHH"
+};
+const firebaseApp=initializeApp(firebaseConfig), auth=getAuth(firebaseApp), cloudDB=getFirestore(firebaseApp), googleProvider=new GoogleAuthProvider();
+googleProvider.setCustomParameters({prompt:"select_account"});
+let currentUser=null, cloudReady=false, cloudUnsubscribe=null, cloudSaveTimer=null, applyingCloud=false;
+const authGate=document.getElementById("authGate"), authError=document.getElementById("authError"), googleLogin=document.getElementById("googleLogin"), signOutBtn=document.getElementById("signOutBtn");
+function showAuthError(e){authError.textContent=(e?.code==="auth/unauthorized-domain")?"This website domain is not authorised in Firebase Authentication.":(e?.message||"Sign-in failed. Please try again.");}
+googleLogin.addEventListener("click",async()=>{googleLogin.disabled=true;authError.textContent="Opening Google sign-in…";try{await signInWithPopup(auth,googleProvider)}catch(e){if(["auth/popup-blocked","auth/cancelled-popup-request","auth/popup-closed-by-user"].includes(e.code)){try{await signInWithRedirect(auth,googleProvider)}catch(x){showAuthError(x)}}else showAuthError(e)}finally{googleLogin.disabled=false}});
+signOutBtn.addEventListener("click",async()=>{if(confirm("Sign out of Astra Study?"))await signOut(auth)});
+getRedirectResult(auth).catch(showAuthError);
+onAuthStateChanged(auth,async user=>{
+  currentUser=user||null; cloudReady=false;
+  if(cloudUnsubscribe){cloudUnsubscribe();cloudUnsubscribe=null;}
+  if(!user){authGate.hidden=false;signOutBtn.hidden=true;return;}
+  authGate.hidden=true;signOutBtn.hidden=false;signOutBtn.textContent=user.displayName?"Sign out · "+user.displayName.split(" ")[0]:"Sign out";
+  const ref=doc(cloudDB,"users",user.uid,"studyData","main");
+  try{
+    const snap=await getDoc(ref);
+    if(snap.exists()&&snap.data().state){state={...snap.data().state};state.sessions??=[];state.lessons??={};state.target??=5;localStorage.setItem(KEY,JSON.stringify(state));}
+    else { // First sign-in: migrate this browser's existing local progress to the cloud.
+      await setDoc(ref,{state,updatedAt:serverTimestamp()});
+    }
+    cloudReady=true;renderLessons();renderAll();renderDay();
+    let firstSnapshot=true;
+    cloudUnsubscribe=onSnapshot(ref,s=>{if(firstSnapshot){firstSnapshot=false;return;}if(!s.exists()||!s.data().state)return;applyingCloud=true;state={...s.data().state};state.sessions??=[];state.lessons??={};state.target??=5;localStorage.setItem(KEY,JSON.stringify(state));renderLessons();renderAll();renderDay();applyingCloud=false;},e=>{console.error(e);});
+  }catch(e){console.error(e);authGate.hidden=false;authError.textContent="Could not load cloud data. Check your internet and Firestore Rules, then reload.";await signOut(auth).catch(()=>{});}
+});
 const LESSONS=["ව්‍යාපාර පරිසරය","සමාජ වගකීම් හා ආචාරධර්ම","රජය සහ ව්‍යාපාර","ව්‍යාපාර සංවිධාන","ව්‍යවසායකත්වය","සුළු හා මධ්‍ය පරිමාණ ව්‍යාපාර","මුදල් හා මූල්‍ය ආයතන","රක්ෂණය","සන්නිවේදනය","ප්‍රවාහනය හා සැපයුම් සේවා","වෙළෙඳාම හා බෙදාහැරීම"];
 const KEY="suvinduCommandCenter_v2",DB="suvinduCommandCenterPDF";
 const today=()=>new Date().toISOString().slice(0,10);let state=JSON.parse(localStorage.getItem(KEY)||"{}");
 state.sessions??=[];state.lessons??={};state.target??=5;
-function save(){localStorage.setItem(KEY,JSON.stringify(state));renderAll()}
+function save(){localStorage.setItem(KEY,JSON.stringify(state));renderAll();if(currentUser&&cloudReady&&!applyingCloud){clearTimeout(cloudSaveTimer);cloudSaveTimer=setTimeout(async()=>{try{await setDoc(doc(cloudDB,"users",currentUser.uid,"studyData","main"),{state,updatedAt:serverTimestamp()})}catch(e){console.error("Cloud save failed",e);const hint=document.getElementById("todayLabel");if(hint)hint.textContent="Cloud sync paused — check your connection and Firestore Rules."}},650)}}
 function fmt(m){m=Math.round(m);return Math.floor(m/60)+"h "+String(m%60).padStart(2,"0")+"m"}
 function sum(date){return state.sessions.filter(s=>s.date===date).reduce((a,s)=>a+s.minutes,0)}
 function db(){return new Promise((ok,no)=>{let r=indexedDB.open(DB,1);r.onupgradeneeded=()=>r.result.createObjectStore("pdf");r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)})}
